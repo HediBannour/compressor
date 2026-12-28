@@ -25,10 +25,14 @@ make
 (1,1) (6,16,244)
 ```
 
-## Known limit
+## Corrected after the project
 
-The first colors are picked at random. When one of them attracts no pixel, it stays black and the result has one useful color less: run it again.
+Corrected in December 2026:
+
+- the first colors, which were picked at random and could attract no pixel: they are now colors of the image;
+- a pixel that could appear under two identical colors;
+- wrong options and color values above 255, which are now refused with exit code 84, like a file that does not exist.
 
 ---
 
-School project at Epitech (France). More projects: [hedibannour.com](https://hedibannour.com/#projects)
+School project at Epitech (France). More projects: [hedibannour.com](https://hedibannour.com/projects/)

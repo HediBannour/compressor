@@ -10,10 +10,7 @@ extra-source-files:
 dependencies:
   - base
   - random
-  - parallel
   - containers
-  - optparse-applicative
-  - JuicyPixels
 
 ghc-options:
 - -Wall

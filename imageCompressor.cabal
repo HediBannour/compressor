@@ -25,11 +25,8 @@ library
       src
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
   build-depends:
-      JuicyPixels
-    , base
+      base
     , containers
-    , optparse-applicative
-    , parallel
     , random
   default-language: Haskell2010
 
@@ -41,11 +38,8 @@ executable imageCompressor
       app
   ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
   build-depends:
-      JuicyPixels
-    , base
+      base
     , containers
     , imageCompressor
-    , optparse-applicative
-    , parallel
     , random
   default-language: Haskell2010

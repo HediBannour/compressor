@@ -7,6 +7,7 @@
 
 module ParsingFile (Color(..), Point(..), parseFile) where
 
+import Control.Exception (IOException, try)
 import System.Exit (exitWith, ExitCode(..))
 import Parsing (isInt)
 
@@ -44,11 +45,14 @@ parsePoint _ = Nothing
 parseColor :: String -> Maybe (Int, Int, Int)
 parseColor ('(' : s) = case map readInt 
     (words [if c == ',' || c == ')' then ' ' else c | c <- s]) of
-    [Just r, Just g, Just b] -> Just (r, g, b)
+    [Just r, Just g, Just b]
+        | all (\v -> v >= 0 && v <= 255) [r, g, b] -> Just (r, g, b)
     _ -> Nothing
 parseColor _ = Nothing
 
 parseFile :: FilePath -> IO [Point]
 parseFile filePath = do
-    content <- readFile filePath
-    mapM parseLine (lines content)
+    result <- try (readFile filePath) :: IO (Either IOException String)
+    case result of
+        Right content -> mapM parseLine (lines content)
+        Left _ -> exitWith (ExitFailure 84)

@@ -17,11 +17,11 @@ data Args = Args
   } deriving (Show)
 
 isInt :: [Char] -> Bool
-isInt [] = True
-isInt ('-':as) = if as == [] then False else isInt as
-isInt (a:as)
-    | a <= '9' && a >= '0' = isInt as
-    | otherwise = False
+isInt ('-':s) = isNatural s
+isInt s = isNatural s
+
+isNatural :: [Char] -> Bool
+isNatural s = not (null s) && all (`elem` ['0'..'9']) s
 
 isFloat :: String -> Bool
 isFloat s =
@@ -40,7 +40,7 @@ parseArgs = do
   args <- getArgs
   case (getArgValue "-n" args, getArgValue "-l" args, getArgValue "-f" args) of
     (Just n, Just l, Just f) ->
-      if isInt n && isFloat l
+      if isNatural n && (read n :: Int) > 0 && isFloat l
         then return (Args (read n) (read l) f)
         else exitWith (ExitFailure 84)
     _ -> exitWith (ExitFailure 84)
