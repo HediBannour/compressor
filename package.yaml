@@ -1,0 +1,42 @@
+name: imageCompressor
+version: 0.1.0.0
+synopsis: Image compression using K-Means in Haskell
+author: Hedi Bannour
+maintainer: hello@hedibannour.com
+
+extra-source-files:
+  - README.md
+
+dependencies:
+  - base
+  - random
+  - parallel
+  - containers
+  - optparse-applicative
+  - JuicyPixels
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+library:
+  source-dirs: src
+
+executables:
+  imageCompressor:
+    main: Main.hs
+    source-dirs: app
+    dependencies:
+      - imageCompressor
+    ghc-options:
+      - -threaded
+      - -rtsopts
+      - -with-rtsopts=-N
+

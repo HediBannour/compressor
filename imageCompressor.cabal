@@ -1,0 +1,51 @@
+cabal-version: 1.12
+
+-- This file has been generated from package.yaml by hpack version 0.37.0.
+--
+-- see: https://github.com/sol/hpack
+
+name:           imageCompressor
+version:        0.1.0.0
+synopsis:       Image compression using K-Means in Haskell
+author:         Hedi Bannour
+maintainer:     hello@hedibannour.com
+build-type:     Simple
+extra-source-files:
+    README.md
+
+library
+  exposed-modules:
+      KMeans
+      Parsing
+      ParsingFile
+      Utils
+  other-modules:
+      Paths_imageCompressor
+  hs-source-dirs:
+      src
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints
+  build-depends:
+      JuicyPixels
+    , base
+    , containers
+    , optparse-applicative
+    , parallel
+    , random
+  default-language: Haskell2010
+
+executable imageCompressor
+  main-is: Main.hs
+  other-modules:
+      Paths_imageCompressor
+  hs-source-dirs:
+      app
+  ghc-options: -Wall -Wcompat -Widentities -Wincomplete-record-updates -Wincomplete-uni-patterns -Wmissing-export-lists -Wmissing-home-modules -Wpartial-fields -Wredundant-constraints -threaded -rtsopts -with-rtsopts=-N
+  build-depends:
+      JuicyPixels
+    , base
+    , containers
+    , imageCompressor
+    , optparse-applicative
+    , parallel
+    , random
+  default-language: Haskell2010
